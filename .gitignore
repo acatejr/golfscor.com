@@ -1,1 +1,73 @@
+scratch.txt
+
+# --- Secrets and local configuration ---
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+/config/*.secret.exs
+
+# --- Elixir / Mix ---
+/_build/
+/deps/
+/cover/
+/doc/
+/.fetch
+erl_crash.dump
+*.ez
+*.beam
+/golf-*.tar
+/tmp/
+
+# Dialyzer type-checking caches
+/priv/plts/
+*.plt
+*.plt.hash
+
+# --- Phoenix ---
+# Compiled assets and the digest manifest (rebuilt by `mix assets.deploy`)
+/priv/static/assets/
+/priv/static/cache_manifest.json
+# Files uploaded while developing
+/priv/static/uploads/
+/uploads/
+
+# --- JavaScript ---
+/assets/node_modules/
+node_modules/
+npm-debug.log*
+
+# --- Editors and language servers ---
+/.elixir_ls/
+/.elixir-tools/
+/.lexical/
+/.expert/
+/.vscode/
+/.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# --- AI tools: personal settings and session data ---
+# (AGENTS.md and CLAUDE.md are shared and stay tracked)
+CLAUDE.local.md
+/.claude/settings.local.json
+/.aider*
+/.pi/sessions/
+
+# --- Docker ---
+docker-compose.override.yml
+
+# --- Databases and dumps ---
+*.dump
+*.sql.gz
+*.sqlite3
+
+# --- Operating system ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
