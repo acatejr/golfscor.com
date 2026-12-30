@@ -1,6 +1,5 @@
 defmodule Golfscor.Golfscor.PlayersFixtures do
-  alias Golfscor.Golfscor.Players.Player
-  alias Golfscor.Repo
+  alias Golfscor.Golfscor.Players
 
   @doc """
   Generates valid default player attributes.
@@ -19,11 +18,7 @@ defmodule Golfscor.Golfscor.PlayersFixtures do
   Creates a player using valid default attributes, merged with `attrs`.
   """
   def player_fixture(attrs \\ %{}) do
-    {:ok, player} =
-      %Player{}
-      |> Player.changeset(valid_player_attributes(attrs))
-      |> Repo.insert()
-
+    {:ok, player} = Players.create_player(valid_player_attributes(attrs))
     player
   end
 end

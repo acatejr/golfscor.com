@@ -5,7 +5,24 @@ defmodule GolfscorWeb.PlayerLive.Index do
 
   @impl true
   def mount(_params, _session, socket) do
+    if connected?(socket) do
+      Phoenix.PubSub.subscribe(Golfscor.PubSub, "players")
+    end
+
     {:ok, stream(socket, :players, Players.list_players())}
+  end
+
+  @impl true
+  def handle_info({:player_created, player}, socket) do
+    {:noreply, stream_insert(socket, :players, player)}
+  end
+
+  def handle_info({:player_updated, player}, socket) do
+    {:noreply, stream_insert(socket, :players, player)}
+  end
+
+  def handle_info({:player_deleted, player}, socket) do
+    {:noreply, stream_delete(socket, :players, player)}
   end
 
   @impl true
