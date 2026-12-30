@@ -18,6 +18,11 @@ defmodule GolfscorWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+
+    live "/players", PlayerLive.Index, :index
+    live "/players/new", PlayerLive.Form, :new
+    live "/players/:id", PlayerLive.Show, :show
+    live "/players/:id/edit", PlayerLive.Form, :edit
   end
 
   # Other scopes may use custom stacks.

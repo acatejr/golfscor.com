@@ -10,7 +10,7 @@ config :golfscor, Golfscor.Repo,
   # password: "postgres",
   # hostname: "localhost",
   # database: "golfscor_test#{System.get_env("MIX_TEST_PARTITION")}",
-  url: System.fetch_env!("TEST_DATABASE_URL").
+  url: System.fetch_env!("TEST_DATABASE_URL"),
   pool: Ecto.Adapters.SQL.Sandbox,
   pool_size: System.schedulers_online() * 2
 

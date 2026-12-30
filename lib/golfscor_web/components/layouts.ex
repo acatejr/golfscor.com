@@ -45,6 +45,9 @@ defmodule GolfscorWeb.Layouts do
       <div class="flex-none">
         <ul class="flex px-1 space-x-4 items-center">
           <li>
+            <.link navigate={~p"/players"} class="btn btn-ghost">Players</.link>
+          </li>
+          <li>
             <a href="https://phoenixframework.org/" class="btn btn-ghost">Website</a>
           </li>
           <li>
