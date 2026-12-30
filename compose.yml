@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+    # Every variable in .env is passed into the container.
+    env_file: .env
+    ports:
+      - "${PORT:-4000}:4000"
+    volumes:
+      - .:/app
+    # Lets the container reach a Postgres running on this machine
+    # as host "host.docker.internal".
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    init: true
+    stdin_open: true
+    tty: true
+    # The container idles; you run mix commands in it yourself with
+    # `docker compose exec app ...`
+    command: sleep infinity

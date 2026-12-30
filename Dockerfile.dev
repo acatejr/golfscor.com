@@ -1,0 +1,27 @@
+# Development image: Elixir + the Phoenix project generator.
+FROM elixir:1.20.5-otp-28-slim
+
+# build-essential: compiles native deps; inotify-tools: Phoenix live reload;
+# postgresql-client: psql for checking the database connection.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      build-essential git ca-certificates inotify-tools postgresql-client \
+ && rm -rf /var/lib/apt/lists/*
+
+# Run as a user matching your host UID/GID so files created in the
+# mounted project directory are owned by you, not root.
+ARG UID=1000
+ARG GID=1000
+RUN (getent group ${GID} >/dev/null || groupadd -g ${GID} dev) \
+ && useradd -m -u ${UID} -g ${GID} -s /bin/bash dev
+
+USER dev
+ENV MIX_HOME=/home/dev/.mix \
+    HEX_HOME=/home/dev/.hex \
+    ERL_AFLAGS="-kernel shell_history enabled"
+
+RUN mix local.hex --force \
+ && mix local.rebar --force \
+ && mix archive.install hex phx_new 1.8.19 --force
+
+WORKDIR /app
